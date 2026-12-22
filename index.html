@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ex Libris</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='8' y='6' width='44' height='52' rx='4' fill='%237A1F2B'/><rect x='14' y='6' width='4' height='52' fill='%235C1520'/><path d='M38 6v18l5-4 5 4V6z' fill='%23F3EBDD'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Apply the saved theme before the page draws, so there is no flash.
+    try {
+      var j = JSON.parse(localStorage.getItem('readingJournal.v1') || 'null');
+      if (j && j.settings && j.settings.theme === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a href="#/" class="brand" aria-label="Ex Libris home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="6" width="44" height="52" rx="4" fill="currentColor"/><rect x="14" y="6" width="4" height="52" fill="rgba(0,0,0,.25)"/><path d="M38 6v18l5-4 5 4V6z" fill="var(--maroon)"/></svg>
+        <span>Ex Libris</span>
+      </a>
+      <nav class="navlinks" aria-label="Main">
+        <a href="#/" data-nav="library">Library</a>
+        <a href="#/add" data-nav="add">Add Book</a>
+        <a href="#/profile" data-nav="profile">Profile</a>
+      </nav>
+      <div class="nav-right">
+        <span id="backup-indicator" class="backup-indicator" title="Backup status"></span>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="view" class="container" tabindex="-1"></main>
+
+  <footer class="site-foot">&copy; 2026 Alvin Ong Gunawan. All rights reserved.</footer>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
